@@ -59,12 +59,25 @@ nav a:hover{opacity:1;color:var(--gold)}
 /* hero */
 .hero{background:
   radial-gradient(ellipse at 50% -10%,rgba(200,144,46,.35),transparent 55%),
-  linear-gradient(rgba(42,15,20,.55),rgba(42,15,20,.55)),
-  url("images/visiteinopp-10.jpg") center 30%/cover,
-  #4a0f19;
+  repeating-linear-gradient(90deg,#5c1520 0 22px,#4a0f19 22px 44px);
   color:var(--hero-ink);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,9,.45),rgba(20,6,9,.92))}
-.hero .wrap{position:relative;z-index:1;padding:110px 20px 120px;text-align:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,9,.35),rgba(20,6,9,.85))}
+.carousel{position:relative;max-width:780px;margin:54px auto 0;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55);border:1px solid rgba(251,241,228,.18);background:#120608;text-align:left}
+.cslides{position:relative;aspect-ratio:5/3}
+.cslides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease-in-out}
+.cslides figure.on{opacity:1}
+.cslides img{width:100%;height:100%;object-fit:cover;display:block}
+.cslides figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 14px;background:linear-gradient(transparent,rgba(10,4,6,.85));font-size:.95rem;color:#fbf1e4}
+.cslides figcaption b{font-family:Fraunces,serif;font-weight:600;font-size:1.1rem}
+.cnav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(20,6,9,.55);border:0;color:#fbf1e4;font-size:2rem;width:44px;height:44px;border-radius:50%;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center}
+.cnav:hover{background:rgba(20,6,9,.85)}
+.cprev{left:12px}.cnext{right:12px}
+.cdots{position:absolute;right:16px;bottom:16px;display:flex;gap:7px}
+.cdots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(251,241,228,.45);cursor:pointer}
+.cdots button.on{background:var(--gold)}
+@media (max-width:600px){.carousel{margin-top:40px}.cslides{aspect-ratio:4/3}.cnav{width:38px;height:38px;font-size:1.6rem}.cdots{right:12px;bottom:12px}.cslides figcaption{padding:28px 14px 12px;font-size:.85rem}.cdots button{width:8px;height:8px}}
+@media (prefers-reduced-motion:reduce){.cslides figure{transition:none}}
+.hero .wrap{position:relative;z-index:1;padding:90px 20px 90px;text-align:center}
 @media (max-width:720px){.hero .wrap{padding:64px 20px 72px}}
 .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--gold);font-weight:600}
 .hero h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:800;margin:18px 0 14px}
@@ -148,12 +161,16 @@ section{padding:84px 0}
 .card h3{font-size:1.5rem;margin-bottom:12px}
 .contact-line{display:flex;gap:12px;align-items:center;margin:12px 0}
 .contact-line svg{flex:none;color:var(--accent)}
+.reveal{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;font:inherit}
+.reveal.small{font-size:.85rem;color:var(--muted);margin-left:6px}
+.reveal:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:800px){.two{grid-template-columns:1fr}}
 
 footer{background:var(--hero-bg);color:var(--hero-ink);padding:40px 0;font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;opacity:.85}
 footer a{color:var(--gold)}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "PerformingGroup", "name": "Les Pourquoi Nous ?", "description": "Compagnie de théâtre amateur toulousaine, créée en 2012.", "foundingDate": "2012", "foundingLocation": "Toulouse"}, {"@type": "Event", "name": "Une visite inopportune", "description": "Pièce de Copi, mise en scène Florence Bardel, par la compagnie Les Pourquoi Nous ?", "startDate": "2027-01-16T20:30:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Lab'Art", "address": {"@type": "PostalAddress", "addressLocality": "Pibrac", "addressCountry": "FR"}}, "performer": {"@type": "PerformingGroup", "name": "Les Pourquoi Nous ?"}, "inLanguage": "fr"}, {"@type": "Event", "name": "Une visite inopportune", "description": "Pièce de Copi, mise en scène Florence Bardel, par la compagnie Les Pourquoi Nous ?", "startDate": "2027-01-21T20:30:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Théâtre du Pavé", "address": {"@type": "PostalAddress", "addressLocality": "Toulouse", "addressCountry": "FR"}}, "performer": {"@type": "PerformingGroup", "name": "Les Pourquoi Nous ?"}, "inLanguage": "fr"}, {"@type": "Event", "name": "Une visite inopportune", "description": "Pièce de Copi, mise en scène Florence Bardel, par la compagnie Les Pourquoi Nous ?", "startDate": "2027-03-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Salle des fêtes", "address": {"@type": "PostalAddress", "addressLocality": "Brugières", "addressCountry": "FR"}}, "performer": {"@type": "PerformingGroup", "name": "Les Pourquoi Nous ?"}, "inLanguage": "fr"}]}</script>
 </head>
 <body>
 
@@ -178,6 +195,12 @@ footer a{color:var(--gold)}
     <p>Une troupe toulousaine, depuis 2012</p>
     <a class="btn" href="#en-cours">Spectacle en cours</a>
     <a class="btn ghost" href="#spectacles">Nos créations</a>
+
+    <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du spectacle en cours">
+      <div class="cslides"><figure class=on><img src="images/visiteinopp-10.jpg" alt="Une visite inopportune, photo de scène"><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-7.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-5.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-6.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-9.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-8.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-3.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-2.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-1.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure><figure><img src="images/visiteinopp-4.jpg" alt="Une visite inopportune, photo de scène" loading=lazy><figcaption><b>Une visite inopportune</b> · de Copi</figcaption></figure></div>
+      <button class="cnav cprev" aria-label="Photo précédente">‹</button><button class="cnav cnext" aria-label="Photo suivante">›</button>
+      <div class="cdots"></div>
+    </div>
   </div>
 </section>
 
@@ -213,8 +236,6 @@ footer a{color:var(--gold)}
           <li data-date="2027-01-21"><span>Jeu. 21 janvier 2027, 20h30</span><span>Toulouse, Théâtre du Pavé</span></li>
           <li data-date="2027-03-06"><span>Sam. 6 mars 2027</span><span>Brugières, salle des fêtes</span></li>
         </ul>
-        <button class="btn" data-g="visite" data-i="0" style="border:0;cursor:pointer;font:inherit;font-weight:600">Diaporama du spectacle</button>
-        <div class="thumbs"><button class="th" data-g="visite" data-i="0" aria-label="Agrandir la photo 1"><img loading="lazy" src="images/visiteinopp-7.jpg" alt="Une visite inopportune, photo 1"></button><button class="th" data-g="visite" data-i="1" aria-label="Agrandir la photo 2"><img loading="lazy" src="images/visiteinopp-5.jpg" alt="Une visite inopportune, photo 2"></button><button class="th" data-g="visite" data-i="2" aria-label="Agrandir la photo 3"><img loading="lazy" src="images/visiteinopp-6.jpg" alt="Une visite inopportune, photo 3"></button><button class="th" data-g="visite" data-i="3" aria-label="Agrandir la photo 4"><img loading="lazy" src="images/visiteinopp-10.jpg" alt="Une visite inopportune, photo 4"></button><button class="th" data-g="visite" data-i="4" aria-label="Agrandir la photo 5"><img loading="lazy" src="images/visiteinopp-9.jpg" alt="Une visite inopportune, photo 5"></button><button class="th" data-g="visite" data-i="5" aria-label="Agrandir la photo 6"><img loading="lazy" src="images/visiteinopp-8.jpg" alt="Une visite inopportune, photo 6"></button><button class="more" data-g="visite" data-i="6">+4 photos</button></div>
       </div>
     </div>
   </div>
@@ -300,8 +321,9 @@ footer a{color:var(--gold)}
       <div class="card">
         <h3>Contact</h3>
         <div class="contact-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Bertrand Bon</div>
-        <div class="contact-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33667455201">06 67 45 52 01</a></div>
-        <div class="contact-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:bertrand.bon31@gmail.com">bertrand.bon31@gmail.com</a></div>
+        <div class="contact-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><button type="button" class="reveal" data-p="KzMzNjY3NDU1MjAx">Afficher le numéro</button></div>
+        <div class="contact-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span><a href="#contact" class="mailto" data-m="YmVydHJhbmQuYm9uMzFAZ21haWwuY29t">Écrire à Bertrand</a> <button type="button" class="reveal small" data-a="YmVydHJhbmQuYm9uMzFAZ21haWwuY29t">voir l'adresse</button></span></div>
+        <noscript><p class="credits">Activez JavaScript pour afficher les coordonnées.</p></noscript>
       </div>
     </div>
   </div>
@@ -331,6 +353,22 @@ lb.querySelector('.lb-x').onclick=()=>lb.hidden=true;lb.querySelector('.lb-p').o
 lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true;});
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null;});
+(()=>{const c=document.querySelector('.carousel'),f=[...c.querySelectorAll('figure')],d=c.querySelector('.cdots');let k=0,t;
+f.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));b.onclick=()=>{go(i);auto();};d.appendChild(b);});
+const dots=[...d.children];
+function go(i){f[k].classList.remove('on');dots[k].classList.remove('on');k=(i+f.length)%f.length;f[k].classList.add('on');dots[k].classList.add('on');}
+function auto(){clearInterval(t);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(()=>{if(!document.hidden)go(k+1);},5000);}
+c.querySelector('.cprev').onclick=()=>{go(k-1);auto();};c.querySelector('.cnext').onclick=()=>{go(k+1);auto();};
+c.addEventListener('mouseenter',()=>clearInterval(t));c.addEventListener('mouseleave',auto);
+let x=null;c.addEventListener('touchstart',e=>{x=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40){go(k+(dx<0?1:-1));auto();}x=null;});
+go(0);auto();})();
+(()=>{const d=x=>atob(x);
+document.querySelectorAll('a.mailto').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let q='';
+if(a.dataset.book){const n=document.querySelector('.dates li.nextdate');const when=n?[...n.querySelectorAll('span')].map(x=>x.textContent.replace('Prochaine date','').trim()).join(', '):'';
+q='?subject='+encodeURIComponent('Réservation – Une visite inopportune')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite réserver ... place(s) pour « Une visite inopportune »'+(when?' le '+when:'')+'.\n\nNom : \nTéléphone : \n\nMerci !');}
+location.href='mailto:'+d(a.dataset.m)+q;}));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const n=d(b.dataset.p),l=document.createElement('a');l.href='tel:'+n;l.textContent=n.replace('+33','0').replace(/(\d)(?=(\d{2})+$)/g,'$1 ');b.replaceWith(l);}));
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const t=document.createElement('span');t.textContent=d(b.dataset.a);t.style.cssText='font-size:.9rem;user-select:all';b.replaceWith(t);}));})();
 const hdr=document.querySelector('header.nav'),bg=hdr.querySelector('.burger');
 bg.addEventListener('click',()=>{const o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o);});
 hdr.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');bg.setAttribute('aria-expanded',false);}));
